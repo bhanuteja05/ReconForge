@@ -1,0 +1,4 @@
+results/
+reconenv/
+__pycache__/
+*.pyc
