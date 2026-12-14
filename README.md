@@ -1,11 +1,14 @@
 # ReconForge - Advanced Bug Bounty Reconnaissance & Vulnerability Intelligence Framework
 
-ReconForge is a Python-based, modular reconnaissance and vulnerability intelligence framework designed for penetration testers and bug bounty hunters. It orchestrates common recon tools, adds a lightweight AI analysis layer, and generates professional-grade reports.
+[![ReconForge CI](https://github.com/bhanuteja05/ReconForge/actions/workflows/ci.yml/badge.svg)](https://github.com/bhanuteja05/ReconForge/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> Example usage:
+ReconForge is a Python-based, modular reconnaissance and vulnerability intelligence framework designed for penetration testers, AppSec engineers, and bug bounty hunters. It orchestrates external recon tools, applies heuristic false-positive filtering and risk scoring, and generates **HTML**, **JSON**, **Chart.js Dashboard**, and **SARIF 2.1.0** (GitHub Code Scanning compatible) reports.
+
+> Quick offline demo (no external binaries or live targets required):
 >
 > ```bash
-> python reconforge.py example.com
+> python run.py demo.example.com --demo
 > ```
 
 ## Features
@@ -28,7 +31,11 @@ ReconForge is a Python-based, modular reconnaissance and vulnerability intellige
 - **Reporting & Outputs**:
   - Professional HTML security report
   - JSON export for automation
+  - **SARIF 2.1.0 export** (`reconforge_results.sarif`) for GitHub Code Scanning / DevSecOps CI integration
   - Visual attack-surface dashboard (Chart.js)
+- **Offline Demo & Automated Testing**:
+  - `--demo` simulation mode for safe local & CI verification
+  - Automated `pytest` test suite and GitHub Actions CI workflow
 - **Performance & UX**:
   - Multithreaded operations (thread pool)
   - Progress bars via `tqdm`
@@ -37,7 +44,7 @@ ReconForge is a Python-based, modular reconnaissance and vulnerability intellige
 ## Project Structure
 
 ```text
-reconforge.py                 # Entry point (CLI)
+run.py                        # Entry point (CLI with --demo & --no-sarif flags)
 reconforge/
   main.py                     # Orchestrates full recon pipeline
 
@@ -67,7 +74,13 @@ ai_engine/
 reporting/
   html_report.py              # Professional HTML report
   json_export.py              # JSON export
+  sarif_export.py             # SARIF 2.1.0 export for GitHub Code Scanning
   dashboard_generator.py      # HTML+Chart.js dashboard
+
+tests/
+  test_reconforge.py          # Pytest suite (sanitization, risk scoring, SARIF, demo E2E)
+
+Dockerfile                    # Containerized CLI runtime
 
 results/
   logs/                       # Runtime logs
@@ -79,8 +92,8 @@ results/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-org/reconforge.git
-cd reconforge
+git clone https://github.com/bhanuteja05/ReconForge.git
+cd ReconForge
 ```
 
 ### 2. Create a virtual environment (recommended)
@@ -130,10 +143,22 @@ You can install them via your OS package manager or from their respective reposi
 
 ## Usage
 
-Basic run:
+Offline deterministic demo (safe for verification and CI):
 
 ```bash
-python reconforge.py example.com
+python run.py demo.example.com --demo
+```
+
+Full live reconnaissance run (authorized targets only):
+
+```bash
+python run.py example.com
+```
+
+Run automated tests:
+
+```bash
+pytest -v
 ```
 
 During execution, the tool will log progress such as:
@@ -152,6 +177,7 @@ For a target `example.com`, results are written to:
 
 - `results/example.com/reconforge_report.html` – **HTML report**
 - `results/example.com/reconforge_results.json` – **Raw JSON export**
+- `results/example.com/reconforge_results.sarif` – **SARIF 2.1.0 report**
 - `results/example.com/reconforge_dashboard.html` – **Visual dashboard**
 - `results/logs/example.com.log` – **Runtime log file**
 

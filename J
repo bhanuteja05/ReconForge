@@ -1,7 +1,0 @@
-# Nmap 7.98 scan initiated Sat Mar 14 23:01:37 2026 as: /usr/lib/nmap/nmap --privileged -sV -T4 -Pn -oJ - http://www.hackerone.com:8080
-Unable to split netmask from target expression: "http://www.hackerone.com:8080"
-Failed to resolve "-".
-Bare '-': did you put a space between '--'?
-WARNING: No targets were specified, so 0 hosts scanned.
-# Nmap done at Sat Mar 14 23:01:39 2026 -- 0 IP addresses (0 hosts up) scanned in 1.18 seconds
-seconds

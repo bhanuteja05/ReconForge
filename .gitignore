@@ -1,4 +1,8 @@
-results/
-reconenv/
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+results/
+*.log
+.env

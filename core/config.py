@@ -2,9 +2,13 @@ import os
 from dataclasses import dataclass
 
 
+import re
+
 def sanitize_domain(domain: str) -> str:
     domain = domain.strip().lower()
-    domain = domain.replace("http://", "").replace("https://", "").split("/")[0]
+    domain = domain.replace("http://", "").replace("https://", "")
+    # Stop at path, query, port, whitespace, or shell delimiters before character filtering
+    domain = re.split(r"[\s/?#:;&|`$]", domain, maxsplit=1)[0]
     return "".join(c for c in domain if c.isalnum() or c in {".", "-", "_"})
 
 

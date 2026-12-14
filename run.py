@@ -1,20 +1,36 @@
+import argparse
 import sys
+
 from reconforge.main import main
 
 
-def cli():
-    """
-    Entry point for ReconForge.
-    Usage: python reconforge.py example.com
-    """
-    if len(sys.argv) != 2:
-        print("Usage: python reconforge.py <target-domain>")
-        sys.exit(1)
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="run.py",
+        description="ReconForge - Automated Attack Surface Discovery & Vulnerability Intelligence Framework",
+    )
+    parser.add_argument("target", help="Target domain (e.g., example.com)")
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="Run offline deterministic simulation (no external network/binaries required)",
+    )
+    parser.add_argument(
+        "--no-sarif",
+        action="store_true",
+        help="Skip SARIF 2.1.0 report generation",
+    )
+    return parser
 
-    target = sys.argv[1].strip()
-    main(target)
+
+def cli(argv: list[str] | None = None) -> None:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    target = args.target.strip()
+    if not target:
+        parser.error("Target domain cannot be empty.")
+    main(target, demo=args.demo, export_sarif=not args.no_sarif)
 
 
 if __name__ == "__main__":
-    cli()
-
+    cli(sys.argv[1:])
