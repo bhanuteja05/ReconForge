@@ -3,14 +3,17 @@ from typing import Dict, List
 from core.config import Config
 from core.logger import color_text
 
-
-TAKEOVER_KEYWORDS = [
-    "there is no app configured",
-    "no such app",
-    "herokucdn.com",
-    "github.io",
-    "unclaimed",
-]
+RISKY_CNAME_PROVIDERS = {
+    "herokuapp.com": "Heroku",
+    "github.io": "GitHub Pages",
+    "s3.amazonaws.com": "AWS S3",
+    "azurewebsites.net": "Azure App Service",
+    "shopify.com": "Shopify",
+    "readme.io": "ReadMe",
+    "fastly.net": "Fastly",
+    "pantheonsite.io": "Pantheon",
+    "netlify.app": "Netlify",
+}
 
 
 class SubdomainTakeoverChecker:
@@ -23,16 +26,19 @@ class SubdomainTakeoverChecker:
         for host, rec in dns_records.items():
             for cname in rec.get("CNAME", []):
                 cname_lower = cname.lower()
-                if any(keyword in cname_lower for keyword in ["herokuapp.com", "github.io"]):
-                    findings.append(
-                        {
-                            "host": host,
-                            "cname": cname,
-                            "issue": "Potential subdomain takeover candidate",
-                        }
-                    )
+                for suffix, provider in RISKY_CNAME_PROVIDERS.items():
+                    if suffix in cname_lower:
+                        findings.append(
+                            {
+                                "host": host,
+                                "subdomain": host,
+                                "cname": cname,
+                                "provider": provider,
+                                "issue": f"Potential {provider} subdomain takeover candidate",
+                            }
+                        )
+                        break
         self.logger.info(
             color_text("INFO", f"[INFO] Identified {len(findings)} potential takeover candidates")
         )
         return findings
-

@@ -29,10 +29,14 @@ ReconForge is a Python-based, modular reconnaissance and vulnerability intellige
   - Heuristic false positive filtering
   - Critical attack surface identification
 - **Reporting & Outputs**:
-  - Professional HTML security report
+  - Professional HTML security report ([sample report](docs/sample_output/reconforge_report.html))
   - JSON export for automation
-  - **SARIF 2.1.0 export** (`reconforge_results.sarif`) for GitHub Code Scanning / DevSecOps CI integration
+  - **SARIF 2.1.0 export** ([sample SARIF](docs/sample_output/reconforge_results.sarif)) for GitHub Code Scanning / DevSecOps CI integration
   - Visual attack-surface dashboard (Chart.js)
+- **HTTP Security Header & CORS Auditor**:
+  - Evaluates `Strict-Transport-Security`, `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, and risky `ACAO: *` + credentials policies
+- **Nuclei NDJSON + JSON Support & Expanded Subdomain Takeover Checks**:
+  - Supports Nuclei v3 JSON-Lines output, 9 cloud CNAME takeover providers, and optional `HIBP_API_KEY` breach checks
 - **Offline Demo & Automated Testing**:
   - `--demo` simulation mode for safe local & CI verification
   - Automated `pytest` test suite and GitHub Actions CI workflow

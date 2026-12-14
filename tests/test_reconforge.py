@@ -5,6 +5,9 @@ from pathlib import Path
 from ai_engine.false_positive_filter import FalsePositiveFilter
 from ai_engine.risk_scoring import RiskScorer
 from core.config import Config, sanitize_domain
+from modules.security_headers import evaluate_response_headers
+from modules.subdomain_takeover_check import SubdomainTakeoverChecker
+from modules.vulnerability_scan import parse_nuclei_output
 from reconforge.main import main
 from reporting.sarif_export import SARIFExporter
 
@@ -80,5 +83,31 @@ def test_demo_end_to_end_generates_all_reports() -> None:
     assert (out_dir / "reconforge_results.sarif").exists()
     assert (out_dir / "reconforge_report.html").exists()
     assert (out_dir / "reconforge_dashboard.html").exists()
-    assert len(results["vulnerabilities"]) == 1
+    assert len(results["vulnerabilities"]) >= 2
     assert results["critical_assets"]
+
+
+def test_security_headers_auditor_flags_missing_headers_and_cors() -> None:
+    findings = evaluate_response_headers(
+        "https://app.example.com",
+        {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Credentials": "true",
+        },
+    )
+    ids = {f["template-id"] for f in findings}
+    assert "cors-wildcard-with-credentials" in ids
+    assert "header-missing-strict-transport-security" in ids
+    assert "header-missing-content-security-policy" in ids
+
+
+def test_nuclei_ndjson_and_takeover_detection() -> None:
+    ndjson = '{"template-id":"cve-1","info":{"severity":"high"}}\n{"template-id":"cve-2","info":{"severity":"low"}}\n'
+    parsed = parse_nuclei_output(ndjson)
+    assert len(parsed) == 2
+
+    cfg = Config("takeover.example.com")
+    checker = SubdomainTakeoverChecker(cfg, _silent_logger())
+    found = checker.check({"docs.takeover.example.com": {"CNAME": ["my-docs.s3.amazonaws.com"]}})
+    assert len(found) == 1
+    assert found[0]["provider"] == "AWS S3"

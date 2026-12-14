@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ReconForge",
+          "informationUri": "https://github.com/bhanuteja05/ReconForge",
+          "rules": [
+            {
+              "id": "CVE-2024-DEMO-001",
+              "name": "Exposed Admin Interface Without MFA",
+              "shortDescription": {
+                "text": "Exposed Admin Interface Without MFA"
+              },
+              "fullDescription": {
+                "text": "Administrative endpoint reachable over unencrypted HTTP."
+              },
+              "properties": {
+                "severity": "high"
+              }
+            },
+            {
+              "id": "header-missing-strict-transport-security",
+              "name": "Missing HSTS Header (Strict-Transport-Security)",
+              "shortDescription": {
+                "text": "Missing HSTS Header (Strict-Transport-Security)"
+              },
+              "fullDescription": {
+                "text": "Missing HSTS Header (Strict-Transport-Security) on https://portal.demo.example.com. Enforce HTTPS transport with max-age>=31536000; includeSubDomains."
+              },
+              "properties": {
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "header-missing-content-security-policy",
+              "name": "Missing Content-Security-Policy (CSP)",
+              "shortDescription": {
+                "text": "Missing Content-Security-Policy (CSP)"
+              },
+              "fullDescription": {
+                "text": "Missing Content-Security-Policy (CSP) on https://portal.demo.example.com. Define a strict Content-Security-Policy to mitigate XSS and data injection."
+              },
+              "properties": {
+                "severity": "medium"
+              }
+            },
+            {
+              "id": "header-missing-x-content-type-options",
+              "name": "Missing X-Content-Type-Options: nosniff",
+              "shortDescription": {
+                "text": "Missing X-Content-Type-Options: nosniff"
+              },
+              "fullDescription": {
+                "text": "Missing X-Content-Type-Options: nosniff on https://portal.demo.example.com. Set X-Content-Type-Options: nosniff to prevent MIME-type sniffing."
+              },
+              "properties": {
+                "severity": "low"
+              }
+            },
+            {
+              "id": "header-missing-x-frame-options",
+              "name": "Missing X-Frame-Options Clickjacking Defense",
+              "shortDescription": {
+                "text": "Missing X-Frame-Options Clickjacking Defense"
+              },
+              "fullDescription": {
+                "text": "Missing X-Frame-Options Clickjacking Defense on https://portal.demo.example.com. Set X-Frame-Options: DENY or SAMEORIGIN (or CSP frame-ancestors)."
+              },
+              "properties": {
+                "severity": "low"
+              }
+            },
+            {
+              "id": "cors-wildcard-with-credentials",
+              "name": "Insecure CORS Policy (Wildcard Origin with Credentials)",
+              "shortDescription": {
+                "text": "Insecure CORS Policy (Wildcard Origin with Credentials)"
+              },
+              "fullDescription": {
+                "text": "https://portal.demo.example.com reflects Access-Control-Allow-Origin: * alongside Allow-Credentials: true."
+              },
+              "properties": {
+                "severity": "high"
+              }
+            },
+            {
+              "id": "subdomain-takeover-risk",
+              "name": "Potential Subdomain Takeover",
+              "shortDescription": {
+                "text": "Risky dangling CNAME detected"
+              },
+              "fullDescription": {
+                "text": "Subdomain CNAME points to an unclaimed external service provider."
+              },
+              "properties": {
+                "severity": "high"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CVE-2024-DEMO-001",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Exposed Admin Interface Without MFA on https://portal.demo.example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://portal.demo.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "header-missing-strict-transport-security",
+          "level": "warning",
+          "message": {
+            "text": "[MEDIUM] Missing HSTS Header (Strict-Transport-Security) on https://portal.demo.example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://portal.demo.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "header-missing-content-security-policy",
+          "level": "warning",
+          "message": {
+            "text": "[MEDIUM] Missing Content-Security-Policy (CSP) on https://portal.demo.example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://portal.demo.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "header-missing-x-content-type-options",
+          "level": "note",
+          "message": {
+            "text": "[LOW] Missing X-Content-Type-Options: nosniff on https://portal.demo.example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://portal.demo.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "header-missing-x-frame-options",
+          "level": "note",
+          "message": {
+            "text": "[LOW] Missing X-Frame-Options Clickjacking Defense on https://portal.demo.example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://portal.demo.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "cors-wildcard-with-credentials",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Insecure CORS Policy (Wildcard Origin with Credentials) on https://portal.demo.example.com"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://portal.demo.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "subdomain-takeover-risk",
+          "level": "error",
+          "message": {
+            "text": "[HIGH] Potential subdomain takeover on legacy.demo.example.com (CNAME -> old-app.herokuapp.com)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "legacy.demo.example.com"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

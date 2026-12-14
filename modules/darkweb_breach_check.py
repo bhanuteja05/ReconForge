@@ -1,3 +1,4 @@
+import os
 from typing import Any, Dict, List
 
 import requests
@@ -7,32 +8,36 @@ from core.logger import color_text
 
 
 class DarkwebBreachChecker:
-    """
-    Lightweight breach check using public APIs (placeholder).
-    This can be extended to integrate with haveibeenpwned or commercial feeds.
-    """
+    """Optional domain breach lookup via HaveIBeenPwned v3 API when HIBP_API_KEY is set."""
 
     def __init__(self, config: Config, logger) -> None:
         self.config = config
         self.logger = logger
 
     def check(self, domain: str) -> List[Dict[str, Any]]:
+        api_key = os.getenv("HIBP_API_KEY", "").strip()
+        if not api_key:
+            self.logger.info(
+                color_text("INFO", "[INFO] HIBP_API_KEY not configured; skipping external breach feed check")
+            )
+            return []
+
         findings: List[Dict[str, Any]] = []
-        # Placeholder implementation to keep the framework open-source friendly.
-        # Users can plug in their own breach data sources here.
         try:
-            # Example placeholder: query a hypothetical anonymized API
-            # resp = requests.get(f"https://breach-api.example.com/domain/{domain}", timeout=10)
-            # if resp.status_code == 200:
-            #     findings = resp.json().get("breaches", [])
-            _ = requests  # keep import used
-        except Exception:
-            pass
+            resp = requests.get(
+                "https://haveibeenpwned.com/api/v3/breaches",
+                params={"domain": domain},
+                headers={"hibp-api-key": api_key, "user-agent": "ReconForge-SecScanner"},
+                timeout=self.config.http_timeout,
+            )
+            if resp.status_code == 200:
+                data = resp.json()
+                if isinstance(data, list):
+                    findings = data
+        except Exception as exc:  # noqa: BLE001
+            self.logger.warning(color_text("WARN", f"[WARN] Breach lookup failed: {exc}"))
 
         self.logger.info(
-            color_text(
-                "INFO", f"[INFO] Dark web / breach check completed, {len(findings)} incidents found"
-            )
+            color_text("INFO", f"[INFO] Breach feed check completed, {len(findings)} records found")
         )
         return findings
-

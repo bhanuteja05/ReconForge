@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ReconForge Security Report - demo.example.com</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0b1020; color: #e2e8f0; margin: 0; }
+    header { background: #1a2848; padding: 20px 40px; border-bottom: 1px solid #2d3748; }
+    h1 { margin: 0; font-size: 26px; }
+    h2 { border-bottom: 1px solid #2d3748; padding-bottom: 5px; margin-top: 30px; }
+    .container { padding: 20px 40px 40px; }
+    .card { background: #111827; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; box-shadow: 0 0 0 1px #1f2937; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; margin-right: 4px; }
+    .tag-high { background: #991b1b; color: #fee2e2; }
+    .tag-medium { background: #92400e; color: #ffedd5; }
+    .tag-low { background: #1d4ed8; color: #dbeafe; }
+    .tag-critical { background: #7f1d1d; color: #fee2e2; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #1f2937; text-align: left; }
+    th { background: #020617; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .muted { color: #9ca3af; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ReconForge Security Report</h1>
+    <p class="muted">Target: demo.example.com</p>
+  </header>
+  <div class="container">
+    <section>
+      <h2>Executive Summary</h2>
+      <div class="card">
+        <p><strong>Subdomains discovered:</strong> 3</p>
+        <p><strong>Live hosts:</strong> 2</p>
+        <p><strong>Total vulnerabilities (post-filter):</strong> 6</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Critical Attack Surface</h2>
+      <div class="card">
+        <table>
+          <tr>
+            <th>Host</th>
+            <th>Risk Score</th>
+            <th>Open Ports</th>
+            <th>Critical</th>
+            <th>High</th>
+            <th>Medium</th>
+            <th>Low</th>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td>55</td>
+            <td>80, 22</td>
+            <td>0</td>
+            <td>2</td>
+            <td>2</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>https://api.demo.example.com</td>
+            <td>5</td>
+            <td>443, 5432</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Subdomains & Live Hosts</h2>
+      <div class="card">
+        <ul><li>api.demo.example.com <span class='muted'>[DOWN]</span></li><li>portal.demo.example.com <span class='muted'>[DOWN]</span></li><li>legacy.demo.example.com <span class='muted'>[DOWN]</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technology Fingerprints</h2>
+      <div class="card">
+        <table>
+          <tr>
+            <th>Host</th>
+            <th>Server</th>
+            <th>Language</th>
+            <th>Framework</th>
+            <th>CMS</th>
+          </tr>
+          <tr>
+            <td>https://api.demo.example.com</td>
+            <td></td>
+            <td></td>
+            <td>FastAPI</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td></td>
+            <td></td>
+            <td>Struts</td>
+            <td>WordPress</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>API Endpoints</h2>
+      <div class="card">
+        <table>
+          <tr><th>Host</th><th>Endpoints</th></tr><tr><td>https://api.demo.example.com</td><td>/api/v1/health<br>/api/v1/auth/token</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Vulnerabilities</h2>
+      <div class="card">
+        <table>
+          <tr>
+            <th>Host</th>
+            <th>Severity</th>
+            <th>Title</th>
+            <th>Template</th>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td>Exposed Admin Interface Without MFA</td>
+            <td>CVE-2024-DEMO-001</td>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td><span class="tag tag-medium">MEDIUM</span></td>
+            <td>Missing HSTS Header (Strict-Transport-Security)</td>
+            <td>header-missing-strict-transport-security</td>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td><span class="tag tag-medium">MEDIUM</span></td>
+            <td>Missing Content-Security-Policy (CSP)</td>
+            <td>header-missing-content-security-policy</td>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td><span class="tag tag-low">LOW</span></td>
+            <td>Missing X-Content-Type-Options: nosniff</td>
+            <td>header-missing-x-content-type-options</td>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td><span class="tag tag-low">LOW</span></td>
+            <td>Missing X-Frame-Options Clickjacking Defense</td>
+            <td>header-missing-x-frame-options</td>
+          </tr>
+          <tr>
+            <td>https://portal.demo.example.com</td>
+            <td><span class="tag tag-high">HIGH</span></td>
+            <td>Insecure CORS Policy (Wildcard Origin with Credentials)</td>
+            <td>cors-wildcard-with-credentials</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

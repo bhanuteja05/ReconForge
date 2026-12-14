@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reconforge"
+version = "1.1.0"
+description = "Automated Attack Surface Discovery, Security Header Auditing, and SARIF 2.1.0 Reporting Framework"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31.0",
+    "dnspython>=2.6.0",
+    "colorama>=0.4.6",
+    "tqdm>=4.66.0",
+]
+
+[project.scripts]
+reconforge = "run:cli"

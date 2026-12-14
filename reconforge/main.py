@@ -18,6 +18,7 @@ from modules.directory_discovery import DirectoryDiscovery
 from modules.subdomain_takeover_check import SubdomainTakeoverChecker
 from modules.api_endpoint_finder import APIEndpointFinder
 from modules.darkweb_breach_check import DarkwebBreachChecker
+from modules.security_headers import SecurityHeaderAuditor, evaluate_response_headers
 
 from ai_engine.risk_scoring import RiskScorer
 from ai_engine.false_positive_filter import FalsePositiveFilter
@@ -107,6 +108,16 @@ def main(target_domain: str, demo: bool = False, export_sarif: bool = True) -> D
 
     if demo:
         results.update(_build_demo_findings(config.target))
+        results["vulnerabilities"].extend(
+            evaluate_response_headers(
+                f"https://portal.{config.target}",
+                {
+                    "Server": "nginx",
+                    "Access-Control-Allow-Origin": "*",
+                    "Access-Control-Allow-Credentials": "true",
+                },
+            )
+        )
     else:
         tm = ThreadManager(max_workers=config.max_workers)
 
@@ -149,6 +160,10 @@ def main(target_domain: str, demo: bool = False, export_sarif: bool = True) -> D
         logger.info("[INFO] Discovering API endpoints")
         api_finder = APIEndpointFinder(config, logger, tm)
         results["api_endpoints"] = api_finder.find(results["live_hosts"])
+
+        logger.info("[INFO] Auditing HTTP security headers & CORS policies")
+        header_auditor = SecurityHeaderAuditor(config, logger)
+        results["vulnerabilities"].extend(header_auditor.audit(results["live_hosts"]))
 
         logger.info("[INFO] Checking dark web / breach data")
         darkweb_checker = DarkwebBreachChecker(config, logger)

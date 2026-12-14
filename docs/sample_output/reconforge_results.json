@@ -1,0 +1,177 @@
+{
+  "target": "demo.example.com",
+  "started_at": "2026-12-14T12:06:44.683215Z",
+  "subdomains": [
+    "api.demo.example.com",
+    "portal.demo.example.com",
+    "legacy.demo.example.com"
+  ],
+  "dns_records": {
+    "api.demo.example.com": {
+      "A": [
+        "203.0.113.10"
+      ]
+    },
+    "portal.demo.example.com": {
+      "A": [
+        "203.0.113.20"
+      ]
+    },
+    "legacy.demo.example.com": {
+      "CNAME": [
+        "old-app.herokuapp.com"
+      ]
+    }
+  },
+  "live_hosts": [
+    "https://api.demo.example.com",
+    "https://portal.demo.example.com"
+  ],
+  "screenshots": {},
+  "technologies": {
+    "https://api.demo.example.com": {
+      "framework": [
+        "FastAPI"
+      ],
+      "cms": []
+    },
+    "https://portal.demo.example.com": {
+      "framework": [
+        "Struts"
+      ],
+      "cms": [
+        "WordPress"
+      ]
+    }
+  },
+  "ports": {
+    "https://api.demo.example.com": {
+      "443": {
+        "service": "https"
+      },
+      "5432": {
+        "service": "postgresql"
+      }
+    },
+    "https://portal.demo.example.com": {
+      "80": {
+        "service": "http"
+      },
+      "22": {
+        "service": "ssh"
+      }
+    }
+  },
+  "vulnerabilities": [
+    {
+      "template-id": "CVE-2024-DEMO-001",
+      "host": "https://portal.demo.example.com",
+      "info": {
+        "name": "Exposed Admin Interface Without MFA",
+        "severity": "high",
+        "description": "Administrative endpoint reachable over unencrypted HTTP."
+      }
+    },
+    {
+      "template-id": "header-missing-strict-transport-security",
+      "host": "https://portal.demo.example.com",
+      "info": {
+        "name": "Missing HSTS Header (Strict-Transport-Security)",
+        "severity": "medium",
+        "description": "Missing HSTS Header (Strict-Transport-Security) on https://portal.demo.example.com. Enforce HTTPS transport with max-age>=31536000; includeSubDomains."
+      }
+    },
+    {
+      "template-id": "header-missing-content-security-policy",
+      "host": "https://portal.demo.example.com",
+      "info": {
+        "name": "Missing Content-Security-Policy (CSP)",
+        "severity": "medium",
+        "description": "Missing Content-Security-Policy (CSP) on https://portal.demo.example.com. Define a strict Content-Security-Policy to mitigate XSS and data injection."
+      }
+    },
+    {
+      "template-id": "header-missing-x-content-type-options",
+      "host": "https://portal.demo.example.com",
+      "info": {
+        "name": "Missing X-Content-Type-Options: nosniff",
+        "severity": "low",
+        "description": "Missing X-Content-Type-Options: nosniff on https://portal.demo.example.com. Set X-Content-Type-Options: nosniff to prevent MIME-type sniffing."
+      }
+    },
+    {
+      "template-id": "header-missing-x-frame-options",
+      "host": "https://portal.demo.example.com",
+      "info": {
+        "name": "Missing X-Frame-Options Clickjacking Defense",
+        "severity": "low",
+        "description": "Missing X-Frame-Options Clickjacking Defense on https://portal.demo.example.com. Set X-Frame-Options: DENY or SAMEORIGIN (or CSP frame-ancestors)."
+      }
+    },
+    {
+      "template-id": "cors-wildcard-with-credentials",
+      "host": "https://portal.demo.example.com",
+      "info": {
+        "name": "Insecure CORS Policy (Wildcard Origin with Credentials)",
+        "severity": "high",
+        "description": "https://portal.demo.example.com reflects Access-Control-Allow-Origin: * alongside Allow-Credentials: true."
+      }
+    }
+  ],
+  "directories": {
+    "https://portal.demo.example.com": [
+      "/admin",
+      "/.env.bak"
+    ]
+  },
+  "subdomain_takeovers": [
+    {
+      "subdomain": "legacy.demo.example.com",
+      "cname": "old-app.herokuapp.com",
+      "provider": "Heroku"
+    }
+  ],
+  "api_endpoints": {
+    "https://api.demo.example.com": [
+      "/api/v1/health",
+      "/api/v1/auth/token"
+    ]
+  },
+  "darkweb_breaches": [],
+  "risk_scores": {
+    "https://api.demo.example.com": 5,
+    "https://portal.demo.example.com": 55
+  },
+  "critical_assets": [
+    {
+      "host": "https://portal.demo.example.com",
+      "risk_score": 55,
+      "open_ports": [
+        "80",
+        "22"
+      ],
+      "severity_counts": {
+        "critical": 0,
+        "high": 2,
+        "medium": 2,
+        "low": 2
+      },
+      "vulnerability_count": 6
+    },
+    {
+      "host": "https://api.demo.example.com",
+      "risk_score": 5,
+      "open_ports": [
+        "443",
+        "5432"
+      ],
+      "severity_counts": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      "vulnerability_count": 0
+    }
+  ]
+}

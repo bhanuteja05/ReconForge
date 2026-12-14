@@ -74,7 +74,7 @@ class SARIFExporter:
                     },
                     "properties": {"severity": "high"},
                 }
-            subdomain = str(takeover.get("subdomain") or target)
+            subdomain = str(takeover.get("host") or takeover.get("subdomain") or target)
             cname = str(takeover.get("cname") or "unknown")
             sarif_results.append(
                 {
