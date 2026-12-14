@@ -19,6 +19,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest
       - name: Run unit and pipeline tests
+        env:
+          PYTHONPATH: .
         run: pytest -v
       - name: Smoke test offline demo & SARIF generation
+        env:
+          PYTHONPATH: .
         run: python run.py demo.example.com --demo
