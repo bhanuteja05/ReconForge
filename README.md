@@ -11,6 +11,17 @@ ReconForge is a Python-based, modular reconnaissance and vulnerability intellige
 > python run.py demo.example.com --demo
 > ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Target["Target Domain<br/>(or --demo mode)"] --> Enum["Subdomain & DNS Enum<br/>(Subfinder / Amass / Assetfinder)"]
+    Enum --> Probe["Live Host, Tech & Port Scan<br/>(HTTPX / Nmap / Gowitness)"]
+    Probe --> Vuln["Vuln, Header, CORS & API Audit<br/>(Nuclei / FFUF / Takeover Checks)"]
+    Vuln --> AI["Heuristic Risk Scoring &<br/>False-Positive Filter"]
+    AI --> Out["HTML Report · JSON ·<br/>Chart.js Dashboard · SARIF 2.1.0"]
+```
+
 ## Features
 
 - **Subdomain Enumeration**: Aggregates results from `subfinder`, `amass`, and `assetfinder`.
