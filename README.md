@@ -22,6 +22,12 @@ flowchart LR
     AI --> Out["HTML Report · JSON ·<br/>Chart.js Dashboard · SARIF 2.1.0"]
 ```
 
+## Screenshots
+
+| Attack Surface Risk Dashboard | Executive Security Report |
+| :---: | :---: |
+| ![ReconForge Attack Surface Dashboard](docs/screenshots/dashboard.png) | ![ReconForge Security Report](docs/screenshots/report.png) |
+
 ## Features
 
 - **Subdomain Enumeration**: Aggregates results from `subfinder`, `amass`, and `assetfinder`.
